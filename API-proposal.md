@@ -1,5 +1,28 @@
 # New API Proposal
 
+## Roadmap
+
++ Model formula utils
++ Contrast formula and definition dictionary utils
++ FirstLevelModel object, might lead to a general GLM methods check (To serve FirstLevelModel and SecondLevelModel. Likely nothing important to modify)
++ Bids utils as in dataset utils. Handle dataset dictionary to be passed to FirstLevelModel instead of directly specifying images, paradigms and covariates. Should be able to pass dataset to FirstLevelModel as **dataset.
++ SecondLevelModel object
++ Persistence implementation (Still requires more discussion)
++ Non parametric implementation in SecondLevelModel
++ Non parametric implementation in FirstLevelModel
++ Create summary() method for FirstLevelModel and SecondLevelModel
++ Host some bids preprocessed partial datasets for examples? So the main dataset is downloaded from openfmri and the extra preprocessed files from our hosted link?
++ Create simple example for first level and second level analysis.
++ Create simple example of non parametric statistics.
++ Create webpage tutorial and improve documentation.
+
+General Notes
++ Persistence is translated into two questions, shall we do it? and is there a canonical way of doing it? likely bids inspired?
++ Contrast name specification should be optional. Contrast definition should be explicit and maybe passed as a list in a contrast_def arg to the compute_contrasts method.
++ Find an appropriate name for "regressors of interest" like "main and time" when constructing contrasts with the contrast utils.
++ Model formulas should agree with R and statmodels notation. Important to check how to handle categorical variables and F tests in the syntax.
++ Noise model and intercept not included in formulas?
+
 ## Simple example.
 
 Only learn two objects: first-level and second-level models.  
