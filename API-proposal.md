@@ -2,24 +2,24 @@
 
 ## Simple example.
 
-Only learn two objects: firstlevel and secondlevel models.  
+Only learn two objects: first-level and second-level models.  
 Compatible with bids v 1.0 - Preprocessed Bold and covariates in derivatives folder following conventions
 
 We set up a first level model specification. Set up GLM and design matrix parameters. One model per task
 
 `design_matrix_glm_kwargs = {'hrf_model': 'canonical', 'drift_model': 'cosine',`  
-`                            'low_pass': None, 'high_pass': None}`
+`                            'low_pass': None, 'high_pass': None, 'noise_model': 'ar1'}`
 
 The model specification could include model formula to know what events to extract from paradigm.
-Noise and intercept could be specified in formula or given as parameters?
+Noise and intercept are not specified in formula.
 
-`model_formula = 'y = cond1 + cond2 + cond3 + ar_noise'`  
-`firstlevel = FirstLevelModel('task_id', formula=model_formula, mask_img=None, n_jobs=n_proc,`  
+`model_formula = 'y = cond1 + cond2 + cond3'`  
+`first_level = FirstLevelModel(name='task_id', formula=model_formula, mask_img=None, n_jobs=n_proc,`  
 `                             **dict(design_matrix_glm_kwargs,))`
 
-The firstlevel specs can be saved. Could also lead to analysis standards.
+The first_level specs can be saved. Could also lead to analysis standards.
 
-`firstlevel.save(firstlevel_path)`
+`first_level.save(firstlevel_path)`
 
 dataset['subject_id'] and dataset['task_id'] specify list of task and subjects (strings)
 
@@ -27,48 +27,48 @@ dataset['subject_id'] and dataset['task_id'] specify list of task and subjects (
 
 Creates design matrix and run glm
 
-`firstlevel.fit(dataset)`
+`first_level.fit(dataset)`
 
 Alternatively, this could be done in a more low-level fashion
 
-`firstlevel.fit(paradigms, epi_imgs, confounds)`
+`first_level.fit(paradigms, epi_imgs, confounds)`
 
 Easy to implement reports for each subject or summary statmodels style.
 
-`glm_report(firstlevel)`  
-`print firstlevel.summary()`
+`glm_report(first_level)`  
+`print first_level.summary()`
 
 We pass contrast formula such that condition names or
 previous contrast names get replaced by their respective contrast numpy array
 and the formula is interpreted as a python command.
 
-`firstlevel.compute_contrast('contrast_1', 'cond1 - cond2')`
+`first_level.compute_contrast('contrast_1', 'cond1 - cond2')`
 
 Derivatives are handled automatically. We select combinations of main regressors and derivatives.
 Regressors can be ['main', 'time', 'dispersion', 'main and time', 'main and time and dispersion']. 'main' by default
 
-`firstlevel.compute_contrast('contrast_2', '0.5 * cond3 + 0.5 * cond4', regressors='time')`
+`first_level.compute_contrast('contrast_2', '0.5 * cond3 + 0.5 * cond4', regressors='time')`
 
 Previous contrasts can be used directly to compute new contrasts
 
-`firstlevel.compute_contrast('contrast_3', 'contrast_1 - contrast_2')`
+`first_level.compute_contrast('contrast_3', 'contrast_1 - contrast_2')`
 
 can signal f tests with np.vstack
 
-`firstlevel.compute_contrast('motion_test', 'np.vstack(m1, m2, m3, m4, m5, m6)')`
+`first_level.compute_contrast('motion_test', 'np.vstack(m1, m2, m3, m4, m5, m6)')`
 
 save everything that can be saved, including now contrast definitions.
 
-`firstlevel.save()`  
-`contrast_list = firstlevel.get_contrast_definition()`
+`first_level.save()`  
+`contrast_list = first_level.get_contrast_definition()`
 
 Contrast computation takes place as needed.  
 There was no need to add individual conditions as contrast definitions.  
 Can get any contrast output.
 
-`firstlevel.compute_contrast(contrasts='cond1', output=['effects', 'variance'])`
-`firstlevel.compute_contrast(contrasts='contrast1', output=['effects', 'variance'])`  
-`firstlevel.compute_contrast(contrasts='all', output=['stat', 'p_value'],`  
+`first_level.compute_contrast(contrasts='cond1', output=['effects', 'variance'])`
+`first_level.compute_contrast(contrasts='contrast1', output=['effects', 'variance'])`  
+`first_level.compute_contrast(contrasts='all', output=['stat', 'p_value'],`  
 `                            non_parametric=True)`
 
 For second level model. Maybe there is a second level confounds file. Like participants.tsv in a bids dataset
