@@ -14,6 +14,8 @@
 + Host some bids preprocessed partial datasets for examples? So the main dataset is downloaded from openfmri and the extra preprocessed files from our hosted link?
 + Create simple example for first level and second level analysis.
 + Create simple example of non parametric statistics.
++ Parallelize GLM estimation
++ Handle memory in GLM, avoid possible issues with F test computation.
 + Create webpage tutorial and improve documentation.
 
 General Notes
