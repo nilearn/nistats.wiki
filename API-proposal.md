@@ -23,7 +23,7 @@
 + Create simple example non parametric first level. Add documentation to webpage.
 + Handle memory in GLM, avoid possible issues with F test computation.
 
-General Notes
+###General Notes
 + Persistence is translated into two questions, shall we do it? and is there a canonical way of doing it? likely bids inspired?
 + Contrast name specification should be optional. Contrast definition should be explicit and maybe passed as a list in a contrast_def arg to the compute_contrasts method.
 + Find an appropriate name for "regressors of interest" like "main and time" when constructing contrasts with the contrast utils.
